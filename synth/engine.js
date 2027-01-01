@@ -37,7 +37,7 @@ function createEngine(model) {
   }
 
   const times = new Map();
-  function predict(input, t, label) {
+  function predict(input, t, label, hidden, frame) {
     if (!times.has(t)) {
       const angles = Array.from(w.freq, (f) => f * t);
       const embedding = angles.map(Math.cos).concat(angles.map(Math.sin));
@@ -47,6 +47,13 @@ function createEngine(model) {
       .get(t)
       .map((v, i) => v + w["label.weight"][128 * label + i]);
     let x = linear(input, "input");
+    if (frame) {
+      frame.projected = x;
+      frame.time = times.get(t);
+      frame.material = w["label.weight"].slice(label * 128, (label + 1) * 128);
+      frame.condition = h;
+      frame.blocks = [];
+    }
     for (let b = 0; b < 3; b++) {
       const key = "blocks." + b + ".";
       const ab = linear(h, key + "cond");
@@ -54,35 +61,68 @@ function createEngine(model) {
       const std = Math.sqrt(
         1e-5 + x.reduce((s, v) => s + (v - mean) ** 2, 0) / 128,
       );
-      const normalized = x.map((v, i) => {
-        const n =
+      const norm = x.map(
+        (v, i) =>
           ((v - mean) / std) * w[key + "norm.weight"][i] +
-          w[key + "norm.bias"][i];
-        return n * (1 + ab[i]) + ab[i + 128];
-      });
-      const residual = linear(
-        linear(normalized.map(silu), key + "net.1").map(silu),
-        key + "net.3",
+          w[key + "norm.bias"][i],
       );
+      const gamma = ab.slice(0, 128),
+        beta = ab.slice(128);
+      const modulated = norm.map((v, i) => v * (1 + gamma[i]) + beta[i]);
+      const first = modulated.map(silu);
+      const middle = linear(first, key + "net.1");
+      const second = middle.map(silu);
+      const residual = linear(second, key + "net.3");
+      if (frame)
+        frame.blocks.push({
+          input: x,
+          norm,
+          gamma,
+          beta,
+          modulated,
+          first,
+          middle,
+          second,
+          residual,
+        });
       x = x.map((v, i) => v + residual[i]);
+      if (hidden) hidden.push(x);
     }
     return linear(x, "output");
   }
 
-  function sample(seed, label) {
+  function sample(seed, label, trace) {
     let x = noise(seed);
     for (let t = 200; t > 0; t -= 4) {
-      const eps = predict(x, t, label),
+      const hidden = trace ? [] : null;
+      const frame = trace ? { t, x, hidden } : null;
+      const eps = predict(x, t, label, hidden, frame),
         a = w.alpha[t],
         next = w.alpha[t - 4];
-      x = x.map((v, i) => {
-        const clean = (v - Math.sqrt(1 - a) * eps[i]) / Math.sqrt(a);
-        return (
-          Math.sqrt(next) * Math.max(-4, Math.min(4, clean)) +
-          Math.sqrt(1 - next) * eps[i]
-        );
-      });
+      const clean = x.map((v, i) =>
+        Math.max(
+          -4,
+          Math.min(4, (v - Math.sqrt(1 - a) * eps[i]) / Math.sqrt(a)),
+        ),
+      );
+      x = clean.map(
+        (v, i) => Math.sqrt(next) * v + Math.sqrt(1 - next) * eps[i],
+      );
+      if (trace)
+        trace.push({
+          ...frame,
+          eps,
+          clean,
+          next: x,
+          alpha: a,
+          nextAlpha: next,
+        });
     }
+    if (trace) trace.push({ t: 0, x, hidden: [] });
+    return unscale(x);
+  }
+
+  function unscale(x) {
     return x.map((v, i) => v * w.scale[i] + w.mean[i]);
   }
 
@@ -117,9 +157,18 @@ function createEngine(model) {
     return activate ? out.map(silu) : out;
   }
 
-  function decode(z) {
-    const first = upsample(linear(z, "decoder.0"), "decoder.2", 9, 3, true);
-    const second = upsample(first, "decoder.4", 17, 5, true);
+  function decode(z, layers = null, muted = null) {
+    function stage(data, level, size) {
+      if (muted)
+        for (const channel of muted[level]) {
+          data.fill(0, channel * size, (channel + 1) * size);
+        }
+      if (layers) layers.push(data);
+      return data;
+    }
+    const dense = stage(linear(z, "decoder.0"), 0, 27);
+    const first = stage(upsample(dense, "decoder.2", 9, 3, true), 1, 85);
+    const second = stage(upsample(first, "decoder.4", 17, 5, true), 2, 297);
     const packed = upsample(second, "decoder.6", 33, 9, false);
     const logs = new Float64Array(w.center);
     for (let f = 0; f < 257; f++)
@@ -256,5 +305,15 @@ function createEngine(model) {
     model.axes.forEach(({ index, scale }, i) => (z[index] += scale * edits[i]));
     return z;
   }
-  return { sample, decode, render, wav, mix, noise, random, axes: model.axes };
+  return {
+    sample,
+    unscale,
+    decode,
+    render,
+    wav,
+    mix,
+    noise,
+    random,
+    axes: model.axes,
+  };
 }

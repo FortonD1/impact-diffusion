@@ -259,3 +259,468 @@ summary {
     height: 115px;
   }
 }
+#openNetwork,
+.actions button:last-child,
+#run {
+  background: #17675d;
+  color: white;
+  border: 0;
+}
+#openNetwork:hover,
+.actions button:last-child:hover,
+#run:hover {
+  background: #10564e;
+}
+#network {
+  margin: 16px 0;
+  background: white;
+  border: 1px solid #deded7;
+  border-radius: 17px;
+  color: #21323b;
+  scroll-margin-top: 12px;
+}
+#network summary {
+  font-size: 19px;
+  padding: 18px 24px;
+}
+.lab {
+  padding: 4px 24px 24px;
+}
+.lab hr {
+  border: 0;
+  border-top: 1px solid #dddeda;
+  margin: 24px 0;
+}
+.lab select {
+  font: inherit;
+  background: white;
+  color: #24323b;
+  border: 1px solid #bbccc8;
+  padding: 8px;
+  border-radius: 7px;
+  max-width: 100%;
+}
+.lab .line,
+.actions {
+  flex-wrap: wrap;
+}
+.lab h2 {
+  font-size: 17px;
+}
+.traceControls,
+.actions,
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+}
+.traceControls input {
+  flex: 1;
+  min-width: 50px;
+  margin: 0;
+}
+.traceControls output {
+  min-width: 68px;
+}
+#run {
+  min-width: 175px;
+}
+.trace,
+.ab {
+  display: grid;
+  grid-template-columns: 1fr 2fr 2fr 2fr;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 13px;
+}
+.trace canvas,
+.ab canvas {
+  height: 106px;
+  margin-top: 8px;
+  border-radius: 6px;
+  image-rendering: pixelated;
+}
+.trace canvas.empty {
+  background: #f1f3f5;
+}
+.legend {
+  font-size: 12px;
+  color: #51655f;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.legend i {
+  height: 10px;
+  width: 100px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #2a5db0, #f3f3ef, #bd3e12);
+}
+.editLayout {
+  display: grid;
+  grid-template-columns: minmax(250px, 345px) 1fr;
+  align-items: center;
+  gap: 32px;
+  margin-top: 16px;
+}
+#cells {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+}
+#cells button {
+  min-width: 0;
+  padding: 0;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 5px;
+  font: 12px monospace;
+  position: relative;
+}
+#cells button[aria-pressed="true"] {
+  outline: 2px solid #12665e;
+  outline-offset: 1px;
+}
+#cells .off {
+  text-decoration: line-through;
+}
+#cells .adjusted:after,
+#cells .off:after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  border-radius: 50%;
+  width: 5px;
+  height: 5px;
+  background: #082f30;
+}
+.editor {
+  background: #f4f6f5;
+  padding: 18px;
+  border-radius: 12px;
+}
+.editor label {
+  display: block;
+  margin-top: 16px;
+}
+.editor input {
+  margin-bottom: 16px;
+}
+.editor button {
+  background: white;
+}
+#chosen,
+#number {
+  font: 600 21px monospace;
+}
+#maps {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 6px;
+  margin: 14px 0;
+}
+#maps button {
+  min-width: 0;
+  font: 12px monospace;
+  padding: 3px;
+  border-radius: 5px;
+}
+#maps canvas {
+  image-rendering: pixelated;
+  height: 80px;
+  margin-bottom: 4px;
+}
+#maps button[aria-pressed="true"] {
+  border: 2px solid #b44724;
+  color: #b44724;
+  text-decoration: line-through;
+}
+#maps button:hover,
+#cells button:hover {
+  outline: 2px solid #334455;
+}
+.ab {
+  grid-template-columns: repeat(3, 1fr);
+  margin: 14px 0;
+}
+.ab canvas {
+  image-rendering: auto;
+  height: 150px;
+}
+.actions {
+  margin-bottom: 0;
+}
+@media (max-width: 720px) {
+  #openNetwork {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .brand {
+    gap: 6px;
+  }
+  .brand h1 {
+    font-size: 20px;
+  }
+  .lab {
+    padding: 5px 13px 15px;
+  }
+  .traceControls {
+    flex-wrap: wrap;
+  }
+  #run {
+    width: 100%;
+  }
+  .editLayout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  #maps {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+  }
+  .trace {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .trace canvas {
+    height: 88px;
+  }
+  .ab {
+    gap: 6px;
+    font-size: 11px;
+  }
+  .ab canvas {
+    height: 102px;
+  }
+  .actions button,
+  .editor button {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .actions {
+    gap: 5px;
+  }
+}
+#journey,
+#flow,
+#conditions,
+.inside {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin: 15px 0;
+}
+#journey button,
+.tensor {
+  padding: 7px;
+  min-width: 0;
+  background: #f6f7f5;
+  border: 1px solid #dfe4de;
+  border-radius: 9px;
+  font-size: 13px;
+  text-align: left;
+}
+#journey canvas {
+  height: 70px;
+  border-radius: 5px;
+  margin-bottom: 6px;
+}
+#journey button {
+  text-align: center;
+  font: 12px monospace;
+}
+#journey button[aria-pressed="true"],
+#flow button[aria-pressed="true"] {
+  border-color: #11655b;
+  box-shadow: 0 0 0 1px #11655b;
+  background: #e6f4f0;
+  color: #115549;
+}
+#journey button:hover,
+#flow button:hover {
+  border-color: #12665e;
+}
+.passHeading,
+.listenRow,
+#walk {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.passHeading {
+  margin-top: 20px;
+  justify-content: space-between;
+}
+.listenRow p {
+  margin: 0;
+  font-size: 13px;
+}
+.listenRow button {
+  flex: none;
+}
+#flow {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 23px;
+}
+#flow button {
+  position: relative;
+}
+#flow button:nth-child(5) {
+  grid-area: 2/4;
+}
+#flow button:nth-child(6) {
+  grid-area: 2/3;
+}
+#flow button:nth-child(7) {
+  grid-area: 2/2;
+}
+#flow button:nth-child(8) {
+  grid-area: 2/1;
+}
+#flow button:not(:last-child)::after {
+  position: absolute;
+  content: "→";
+  left: calc(100% + 1px);
+  width: 23px;
+  text-align: center;
+  top: calc(50% - 14px);
+  color: #516c6a;
+  font-size: 19px;
+}
+#flow button:nth-child(4)::after {
+  content: "↓";
+  left: calc(50% - 11px);
+  top: 100%;
+}
+#flow button:nth-child(n + 5):where(:not(:last-child))::after {
+  content: "←";
+  left: -24px;
+}
+.tensor canvas {
+  height: 68px;
+  image-rendering: pixelated;
+  margin: 7px auto;
+  border-radius: 4px;
+}
+.tensor canvas[width="8"] {
+  width: 68px;
+}
+.tensor small {
+  display: block;
+  color: #37534f;
+  font: 12px system-ui;
+  letter-spacing: 0;
+}
+#flow .tensor small {
+  text-align: center;
+}
+#explain {
+  background: #15262d;
+  color: #eef7f3;
+  border-radius: 10px;
+  padding: 14px 17px;
+}
+#explain p {
+  color: #d4dfdc;
+  font-size: 14px;
+  margin: 4px 0 7px;
+}
+#formula {
+  color: #87e4c8;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#walk {
+  margin: 12px 0;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+#walk button {
+  padding: 8px 11px;
+  font-size: 13px;
+}
+#walk button:disabled {
+  cursor: default;
+}
+#auto {
+  color: white;
+  background: #14685d;
+}
+#nextStep {
+  margin-left: auto;
+}
+#conditions {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.inside {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+#network .lab details {
+  margin: 10px 0;
+  border: 1px solid #dfe4de;
+  border-radius: 9px;
+  padding: 0 13px;
+}
+#network .lab summary {
+  font-size: 14px;
+  padding: 10px 0;
+  color: #1c574e;
+}
+@media (max-width: 720px) {
+  #journey {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #journey canvas {
+    height: 55px;
+  }
+  #flow,
+  .inside {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #flow button:nth-child(n) {
+    grid-area: auto;
+  }
+  #flow button:nth-child(3) {
+    grid-area: 2/2;
+  }
+  #flow button:nth-child(4) {
+    grid-area: 2/1;
+  }
+  #flow button:nth-child(7) {
+    grid-area: 4/2;
+  }
+  #flow button:nth-child(8) {
+    grid-area: 4/1;
+  }
+  #flow button:nth-child(2)::after,
+  #flow button:nth-child(6)::after {
+    content: "↓";
+    left: calc(50% - 11px);
+    top: 100%;
+  }
+  #flow button:nth-child(3)::after {
+    content: "←";
+    left: -24px;
+  }
+  #flow button:nth-child(5)::after {
+    content: "→";
+    left: calc(100% + 1px);
+  }
+  .listenRow {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  #nextStep {
+    margin-left: 0;
+  }
+  #conditions {
+    gap: 3px;
+  }
+  #conditions .tensor {
+    font-size: 11px;
+    padding: 3px;
+  }
+  .passHeading {
+    flex-wrap: wrap;
+  }
+}

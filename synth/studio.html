@@ -10,7 +10,7 @@
 <main>
 <header>
 <div class="brand"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#ed642f"/><path stroke="white" stroke-width="3" stroke-linecap="round" d="M8 18v4m6-11v18m6-23v28m6-20v12m6-9v6"/></svg><h1>Impact Studio</h1></div>
-<span class="tag">LATENT DIFFUSION</span>
+<button id="openNetwork">Inside the model ↓</button>
 </header>
 <section class="scope">
 <div class="line"><strong id="status" role="status">Loading model…</strong><span>16 kHz &nbsp; / &nbsp; 512 ms &nbsp; / &nbsp; MONO</span></div>
@@ -55,6 +55,55 @@
 <button id="apply">Apply</button>
 <button class="link" id="original">Reset all</button>
 </div>
+<details id="network">
+<summary>Inside the model</summary>
+<div class="lab">
+<div class="line"><h2>Reverse diffusion</h2><select id="branch" aria-label="Material trajectory"><option>Metal</option><option>Wood</option><option>Cloth</option></select></div>
+<p>Follow one material from Gaussian noise to a latent code. The studio blends materials only after this process.</p>
+<div id="journey" aria-label="Decoded checkpoints"></div>
+<div class="traceControls"><button id="run">Play generation</button><input id="step" type="range" min="0" max="50" value="0" aria-label="Sampling step"><output id="time"></output></div>
+<div class="listenRow"><button id="preview">Hear this state</button><p>Each preview decodes a noisy state directly. Only t = 0 is the completed sample. These previews ignore the mix and manual edits.</p></div>
+<div class="passHeading"><h2>One denoising step</h2><output id="transition"></output></div>
+<div id="flow"></div>
+<div id="explain"><strong id="stageTitle"></strong><p id="stageText"></p><code id="formula"></code></div>
+<div id="walk"><button id="auto">Animate layers</button><button id="prev">Previous</button><button id="advance">Next layer</button><button id="nextStep">Next diffusion step</button></div>
+<div class="legend"><span>−3</span><i></i><span>+3</span><span>Signed values · clipped for display only</span></div>
+<p id="traceNote"></p>
+<details id="conditioning"><summary>How time and material enter the network</summary>
+<p>The time network transforms sine and cosine features into 128 values. The material lookup adds a learned vector. Each block projects their sum into its own scale and shift.</p>
+<div id="conditions"></div></details>
+<div id="residuals"></div>
+<hr>
+<div class="line"><h2>Latent code</h2><button class="link" id="clearNetwork">Clear all edits</button></div>
+<p>Select a coordinate in the mixed code. Try moving z28 while holding the other 63 values fixed.</p>
+<div class="editLayout">
+<div id="cells" aria-label="64 latent coordinates"></div>
+<div class="editor">
+<div class="line"><strong id="chosen"></strong><output id="number"></output></div>
+<p id="values"></p>
+<label for="delta">Offset in latent units</label>
+<input id="delta" type="range" min="-4" max="4" value="0" step=".05">
+<div class="line"><button id="zero">Set to zero</button><button id="undo">Restore</button></div>
+<p id="counts"></p>
+</div>
+</div>
+<hr>
+<div class="line"><h2>Decoder activations</h2><select id="level" aria-label="Decoder layer"><option>Linear · 864 units</option><option>Conv transpose 1</option><option>Conv transpose 2</option></select></div>
+<p id="shape"></p>
+<div id="maps"></div>
+<div class="line"><span id="mapInfo"></span><button id="restoreMaps" class="link">Restore maps</button></div>
+<hr>
+<h2>What changed?</h2>
+<p>Original uses the current seed and mix with all edits off. Edited includes the three studio sliders, coordinate edits and muted maps.</p>
+<div class="ab">
+<div>Original<canvas width="65" height="257"></canvas></div>
+<div>Edited<canvas width="65" height="257"></canvas></div>
+<div>Edited − original<canvas width="65" height="257"></canvas></div>
+</div>
+<p id="diffNote"></p>
+<div class="actions"><button id="hearA">Play original</button><button id="hearB">Play edited</button><button id="exportB">Save edited WAV</button></div>
+</div>
+</details>
 <details><summary>How it works</summary>
 <p>Each seed generates three latent codes from the same noise with 50 DDIM steps. Metal is the top vertex, wood is bottom left and cloth is bottom right. The triangle blends their codes before decoding. Drag the point to blend materials. Use the arrow keys on a material button to adjust its share.</p>
 <p>The sliders change individual coordinates in units of their training standard deviation. Names describe correlations with spectral centroid, late energy and bandwidth. Each edit may change several properties. Click Play or press Space after an edit.</p>
