@@ -14,6 +14,23 @@ Generate a half-second impact, blend metal with wood or cloth, and shape the sou
 
 The sliders move individual VAE coordinates. They can change several properties at once. See [the control tests](STUDIO.md) for measurements and implementation details.
 
+## Inside the model
+
+The **Inside the model** section lets you explore how the neural network
+generates a sound, starting from Gaussian noise.
+
+- Follow the 50 reverse diffusion steps and listen to intermediate states.
+- Inspect the input linear layer, residual blocks and predicted noise.
+- Expand each residual block to examine its internal operations.
+- Modify individual latent coordinates and deactivate decoder feature maps
+  to investigate their influence on the generated sound.
+
+The visualizations use the actual activations computed by the trained
+model during inference.
+
+A good starting point is to keep the seed fixed and switch between
+materials to see how conditioning influences the denoising process.
+
 ## Experiments
 
 - [Training notebook](Impact_Diffusion.ipynb) compares PCA, spectrogram and VAE diffusion.
