@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside an impact sound</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f4ed;color:#173732;font:16px/1.45 system-ui,sans-serif}
+main{width:min(720px,92%);margin:4vh auto}
+h1{font-size:clamp(28px,5vw,43px);letter-spacing:-.04em;margin:.2em 0}
+p{margin:8px 0 18px}
+small{font-weight:700;letter-spacing:.14em;color:#9b4225}
+select,button{padding:10px 16px;border:1px solid #76968c;background:white;color:inherit;font:inherit;border-radius:8px;cursor:pointer}
+select{width:100%;font-weight:600}
+section{padding:20px;margin-top:14px;background:white;border-radius:12px;border:1px solid #d6dfd8}
+img{display:block;width:100%;height:clamp(170px,30vh,265px);border-radius:5px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.axis{font-size:13px;color:#4e6460;margin:4px 0 16px}
+input{width:100%;accent-color:#147568;margin:17px 0;cursor:pointer}
+button:first-child{color:white;background:#11675a}
+output{color:#a63b16;font-size:19px;font-weight:650}
+footer{font-size:14px;margin-top:14px;color:#45605a}
+</style>
+<main>
+<small>IMPACT DIFFUSION / 05</small>
+<h1>Inside an impact sound</h1>
+<p>Choose an experiment and move the slider. Press Play to hear a single impact or Sequence to hear every step.</p>
+<select aria-label="Experiment"></select>
+<section>
+<div class="row axis"><span>8 kHz</span><span>Log magnitude</span></div>
+<img alt="Spectrogram of the selected impact">
+<div class="row axis"><span>0 Hz · 0 ms</span><span>512 ms</span></div>
+<div class="row"><output aria-live="polite"></output><span id="stats"></span></div>
+<input type="range" min="0" value="0" aria-label="Experiment step">
+<div class="row"><button id="play">Play</button><button id="all">Sequence</button><button id="stop">Stop</button></div>
+</section>
+<footer>These are precomputed examples. The centroid measures where spectral energy is concentrated. The decay measure compares energy after the first 100 ms with energy in the first 100 ms. Start at low volume.</footer>
+</main>
+<script>
+const groups=GROUP_DATA;
+const el=s=>document.querySelector(s), menu=el('select'), slider=el('input'), sound=new Audio();
+let timer,version=0;
+groups.forEach((g,i)=>menu.add(new Option(g.title,i)));
+function update(){
+ const item=groups[menu.value].items[slider.value];
+ el('img').src=item.image;
+ el('output').textContent=item.label;
+ el('#stats').textContent='Centroid '+item.hz+' Hz · Decay '+item.db+' dB';
+ return item;
+}
+function stop(){version++;clearTimeout(timer);sound.pause();sound.onended=null}
+function choose(){stop();slider.max=groups[menu.value].items.length-1;slider.value=0;update()}
+function play(sequence){
+ const current=version;
+ sound.src=update().audio;
+ sound.onended=()=>{
+  if(sequence && current===version && +slider.value<+slider.max){
+   timer=setTimeout(()=>{slider.stepUp();play(true)},250);
+  }
+ };
+ sound.play().catch(()=>{if(current===version) el('output').textContent='Press Play to start audio'});
+}
+menu.onchange=choose;
+slider.oninput=()=>{stop();update()};
+el('#play').onclick=()=>{stop();play(false)};
+el('#all').onclick=()=>{stop();slider.value=0;play(true)};
+el('#stop').onclick=stop;
+choose();
+</script>
+</html>

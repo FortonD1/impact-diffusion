@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impact Studio</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#ed642f"/><path stroke="white" stroke-width="3" stroke-linecap="round" d="M8 18v4m6-11v18m6-23v28m6-20v12m6-9v6"/></svg><h1>Impact Studio</h1></div>
+<span class="tag">LATENT DIFFUSION</span>
+</header>
+<section class="scope">
+<div class="line"><strong id="status" role="status">Loading model…</strong><span>16 kHz &nbsp; / &nbsp; 512 ms &nbsp; / &nbsp; MONO</span></div>
+<div class="plot">
+<canvas width="1400" height="260" aria-label="Generated waveform"></canvas>
+<i id="head"></i>
+</div>
+<div class="times"><span>0</span><span>128</span><span>256</span><span>384</span><span>512 ms</span></div>
+<div class="line transport">
+<button id="play" disabled><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M1 0L12 6L1 12Z"/></svg> &nbsp; Play</button>
+<button id="fresh">New seed</button>
+<button id="view">Spectrum</button>
+<button id="save" disabled>↓ &nbsp; Save WAV</button>
+</div>
+</section>
+<div class="panels">
+<section>
+<div class="line"><h2>Material mix</h2><button class="link" id="center">Equal mix</button></div>
+<p>Metal at the top, wood left, cloth right.</p>
+<svg id="pad" viewBox="0 0 340 193" aria-label="Material triangle">
+<defs>
+<linearGradient id="tint" x1="0" x2="1" y1="0" y2="1">
+<stop stop-color="#ffb479"/><stop offset=".52" stop-color="#fcddbe"/><stop offset="1" stop-color="#96cbc2"/>
+</linearGradient>
+<pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.15" fill="#473e39" opacity=".27"/></pattern>
+</defs>
+<path d="M170 15L18 176H322Z" fill="url(#tint)" stroke="#947b6944"/>
+<path d="M170 15L18 176H322Z" fill="url(#grid)"/>
+<path d="M170 15L170 176M18 176L246 95.5M322 176L94 95.5" stroke="#413829" opacity=".26" stroke-dasharray="4 4"/>
+<circle id="point" r="10" cx="170" cy="15" fill="#e75a27" stroke="white" stroke-width="4"/>
+</svg>
+<div class="labels"><button data-k="0">Metal <b></b></button><button data-k="1">Wood <b></b></button><button data-k="2">Cloth <b></b></button></div>
+</section>
+<section>
+<div class="line"><h2>Latent controls</h2><button class="link" id="reset">Reset</button></div>
+<p>Adjust the code before decoding.</p>
+<div id="knobs"></div>
+</section>
+</div>
+<div class="line settings">
+<label>Seed <input id="seed" required type="number" min="0" max="4294967295" step="1" value="781"></label>
+<button id="apply">Apply</button>
+<button class="link" id="original">Reset all</button>
+</div>
+<details><summary>How it works</summary>
+<p>Each seed generates three latent codes from the same noise with 50 DDIM steps. Metal is the top vertex, wood is bottom left and cloth is bottom right. The triangle blends their codes before decoding. Drag the point to blend materials. Use the arrow keys on a material button to adjust its share.</p>
+<p>The sliders change individual coordinates in units of their training standard deviation. Names describe correlations with spectral centroid, late energy and bandwidth. Each edit may change several properties. Click Play or press Space after an edit.</p>
+<p>The decoder predicts a log magnitude spectrogram. Griffin–Lim estimates phase in 32 iterations. The spectrum view shows the decoder target. The WAV contains the peak-normalized result. Start at low volume.</p>
+<p>Trained on impact excerpts from Greatest Hits by Owens et al. (2016), CC BY 4.0. Clips were resampled, aligned, cropped and normalized. See ATTRIBUTION.md in the repository.</p>
+</details>
+</main>
+<script>@@ENGINE@@</script>
+<script>const engine=createEngine(@@MODEL@@);</script>
+<script>@@APP@@</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+method,median_relative_wave_error,median_relative_magnitude_error
+waveform,0.0,0.0
+complex,1.1690467e-07,1.2395819e-07
+GL1,1.359602,0.37355372
+GL8,1.4111253,0.23865916
+GL32,1.4196947,0.123043545
+PCA_GL32,1.2225142,0.5133502
