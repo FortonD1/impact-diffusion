@@ -1,5 +1,8 @@
 # Impact Studio
 
+I built Impact Studio for **Assignment 4 of the Data Mining and Neural Networks course**. For Exercise 4.4, I explored how a diffusion model learns to generate short impact sounds and what makes a strike on metal sound different from one on wood or cloth.
+
+The studio lets you hear what the model learned. Keep the seed fixed and blend materials, or change one coordinate in the latent space of a variational autoencoder (VAE) to hear how it affects the sound.
 Generate a half-second impact, blend metal with wood or cloth, and shape the sound with three latent controls.
 
 **Open [Impact_Studio.html](Impact_Studio.html) in a browser.** The trained weights are embedded. Everything runs offline.
